@@ -26,8 +26,9 @@ from clay_kit import (  # noqa: E402
     setup_world_and_light,
     soft_bevel,
 )
+from selected_motion import motion
 
-OUT_BLEND = BLEND_DIR / "trail_compass_prototype.blend"
+OUT_BLEND = BLEND_DIR / "trail_compass_animated.blend"
 OUT_GLB = CLAY_DIR / "trail.glb"
 OUT_PNG = CONCEPTS / "trail-blender-proto.png"
 
@@ -113,23 +114,21 @@ def add_compass(parts: list[bpy.types.Object]) -> list[bpy.types.Object]:
     child(face, (0.0, 0.0, 0.115))
 
     for name, mat, yaw in (("NeedleN", rose_m, 0.0), ("NeedleS", mint_m, math.pi)):
-        bpy.ops.mesh.primitive_cone_add(
-            vertices=4,
-            radius1=0.075,
-            depth=0.24,
-            location=(0.0, 0.0, 0.0),
+        mesh = bpy.data.meshes.new(name + 'Mesh')
+        mesh.from_pydata(
+            [(-.065,0,0),(.065,0,0),(0,.23,0),
+             (-.065,0,.018),(.065,0,.018),(0,.23,.018)],
+            [], [(0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],
         )
-        needle = bpy.context.active_object
-        needle.name = name
-        needle.scale = (0.45, 1.0, 0.12)
-        bpy.ops.object.transform_apply(scale=True)
+        needle = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(needle)
         needle.data.materials.append(mat)
         flat_shade(needle)
         # Lie flat on face, tip toward yaw
         child(
             needle,
-            (math.sin(yaw) * 0.02, math.cos(yaw) * 0.02, 0.14),
-            (math.radians(90), 0.0, yaw),
+            (0.0, 0.0, 0.14),
+            (0.0, 0.0, yaw),
         )
 
     pin = add_cylinder(
@@ -162,7 +161,7 @@ def add_compass(parts: list[bpy.types.Object]) -> list[bpy.types.Object]:
         child(tick, (math.sin(ang) * 0.22, math.cos(ang) * 0.22, 0.135), (0.0, 0.0, ang))
 
     # Tip whole compass toward camera
-    pivot.rotation_euler = (math.radians(-42), 0.0, 0.0)
+    pivot.rotation_euler = (math.radians(30), 0.0, 0.0)
     return [pivot]
 
 
@@ -172,6 +171,7 @@ def main() -> dict:
     pivots = add_compass(parts)
     export_parts = [o for o in parts if o.type == "MESH"]
     root = parent_all(export_parts + pivots, "Trail_Root")
+    motion(root, export_parts, 'trail')
     setup_world_and_light(intensity=1.12)
     setup_camera(ortho_scale=2.5)
     cam = bpy.context.scene.camera
@@ -185,6 +185,7 @@ def main() -> dict:
         blend_path=OUT_BLEND,
         glb_path=OUT_GLB,
         png_path=OUT_PNG,
+        animated=True,
     )
 
 

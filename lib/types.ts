@@ -5,6 +5,11 @@ export type WorkTier = 'primary' | 'earlier'
 
 export interface WorkFrontmatter {
   title: string
+  subtitle?: string
+  seoTitle?: string
+  company?: string
+  dateLabel?: string
+  coverAlt?: string
   description: string
   date: string
   tags: string[]

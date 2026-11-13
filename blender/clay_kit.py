@@ -323,6 +323,7 @@ def add_cake_rect(
 
 
 def parent_all(objs: list[bpy.types.Object], root_name: str = "Root") -> bpy.types.Object:
+    bpy.context.view_layer.update()
     root = bpy.data.objects.new(root_name, None)
     bpy.context.collection.objects.link(root)
     for o in objs:
@@ -330,6 +331,7 @@ def parent_all(objs: list[bpy.types.Object], root_name: str = "Root") -> bpy.typ
         o.parent = root
         o.matrix_parent_inverse = root.matrix_world.inverted()
         o.matrix_world = mw
+    bpy.context.view_layer.update()
     return root
 
 
@@ -381,7 +383,7 @@ def setup_camera(*, ortho_scale: float = 2.6, aim: Vector | None = None) -> bpy.
 def setup_cycles(*, exposure: float = -0.35) -> None:
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 96
+    scene.cycles.samples = int(os.environ.get('CLAY_RENDER_SAMPLES', '96'))
     scene.cycles.use_denoising = True
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.max_bounces = 4
@@ -393,8 +395,8 @@ def setup_cycles(*, exposure: float = -0.35) -> None:
         scene.cycles.device = "GPU"
     except Exception:
         scene.cycles.device = "CPU"
-    scene.render.resolution_x = RENDER
-    scene.render.resolution_y = RENDER
+    scene.render.resolution_x = int(os.environ.get('CLAY_RENDER_SIZE', str(RENDER)))
+    scene.render.resolution_y = scene.render.resolution_x
     scene.render.film_transparent = False
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
@@ -410,10 +412,14 @@ def export_and_render(
     blend_path: Path,
     glb_path: Path,
     png_path: Path,
+    animated: bool = False,
 ) -> dict:
     blend_path.parent.mkdir(parents=True, exist_ok=True)
     glb_path.parent.mkdir(parents=True, exist_ok=True)
     png_path.parent.mkdir(parents=True, exist_ok=True)
+    if animated:
+        bpy.context.scene.render.film_transparent = True
+        bpy.context.scene.render.image_settings.color_mode = 'RGBA'
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 
     for o in bpy.data.objects:
@@ -427,7 +433,8 @@ def export_and_render(
         export_format="GLB",
         use_selection=True,
         export_apply=True,
-        export_animations=False,
+        export_animations=animated,
+        export_animation_mode='NLA_TRACKS',
     )
 
     if os.environ.get("CLAY_SKIP_RENDER"):

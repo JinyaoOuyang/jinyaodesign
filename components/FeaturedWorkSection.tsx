@@ -15,7 +15,7 @@ export function FeaturedWorkSection({ works }: FeaturedWorkSectionProps) {
           <div>
             <div className="num">01 / Work</div>
             <h2 className="mt-2">
-              Selected <em>design engineering</em> work
+              Selected <em>work</em>
             </h2>
           </div>
           <Link href="/work" className="view-all">
@@ -23,8 +23,8 @@ export function FeaturedWorkSection({ works }: FeaturedWorkSectionProps) {
           </Link>
         </div>
         <p className="-mt-2 mb-2 max-w-[560px] text-[15px] leading-[1.6] text-muted-foreground">
-          From a working iOS build to a production storefront — product design,
-          interaction, and implementation, owned end to end.
+          Physical spaces, expressive interfaces, and working software —
+          from a delivered interactive showroom to products I design and build.
         </p>
       </div>
 

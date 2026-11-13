@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clay_kit import (
@@ -13,6 +14,7 @@ from clay_kit import (
     clear_scene, export_and_render, flat_shade, parent_all, setup_camera,
     setup_cycles, setup_world_and_light, soft_bevel,
 )
+from selected_motion import motion
 
 
 def main():
@@ -73,14 +75,16 @@ def main():
         parts.append(handle)
 
     root = parent_all(parts, 'Storefront_Root')
+    motion(root, parts, 'storefront')
     setup_world_and_light(intensity=1.0)
-    setup_camera(ortho_scale=2.4)
+    setup_camera(ortho_scale=2.4, aim=Vector((0,0,.42)))
     setup_cycles(exposure=-0.2)
     return export_and_render(
         root, parts,
-        blend_path=BLEND_DIR / 'storefront_prototype.blend',
+        blend_path=BLEND_DIR / 'storefront_animated.blend',
         glb_path=CLAY_DIR / 'storefront.glb',
         png_path=CONCEPTS / 'storefront-blender-proto.png',
+        animated=True,
     )
 
 

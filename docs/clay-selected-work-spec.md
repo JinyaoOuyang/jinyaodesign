@@ -1,139 +1,57 @@
-# Selected Work — Clay Object Spec (Step B)
+# Selected work — clay homepage scenes
 
-Portfolio homepage stage: four low-poly clay dioramas.
-Style anchor: Isleo clay isometric language (matte, layered bases, soft studio light).
-Site background stays `#f5f3ee` — do not paste full Isleo `#C8E8F0` page wash.
+The general portfolio presents exactly four selected projects, in this order:
 
-## Shared engineering budget
+1. Isleo — existing paradise island, the visual anchor.
+2. TIAN HE YI PIN — miniature showroom with displays, gesture station, hand cue, and architectural model.
+3. Trail — two-tone compass representing direction and a job-search copilot.
+4. FLEXI-CASA Storefront — laptop with a product page and a shopping bag.
 
-| Constraint | Target |
-|------------|--------|
-| Per-object triangles | ≤ 2,500 tris (prefer ≤ 1,800) |
-| Materials | Flat Principled, roughness 0.65–0.85, no image textures if possible |
-| GLB size | ≤ 350 KB each (≤ 1.2 MB total) |
-| Units | Meters; object fits ~1.0 unit bounding box |
-| Camera (web) | Isometric-ish: rotate X ~54.7°, Y 0°, Z 45°; or orbit light |
-| Lighting (web) | 1 key + 1 fill + soft env; match soft Isleo studio |
-| Load | Dynamic import R3F; load GLB when section enters viewport |
-| Reduced motion | Static still frame / paused mixer |
+The listing image pipeline remains accessible as supporting work, linked from the storefront case study. All other project routes remain available.
 
-## Interaction contract (all four)
+## Shared presentation
 
-**Idle**
-- Soft loop 4–8s
-- Subtle bob (Y ±0.02) and/or yaw ±4°
-- Optional secondary motion (water pulse, needle twitch, belt crawl, charge glow)
+- Existing cream `#f5f3ee` homepage, typography, alternating rows, and click targets.
+- Matte clay surfaces, cream shells, slate outlines, muted mint/blue, and warm sand/coral accents.
+- One studio-lighting setup and camera for the web models.
+- Gentle bob and bounded yaw keep screens readable instead of rotating their backs into view.
+- Hover and keyboard focus trigger the same project-specific motion.
+- Respect reduced motion; pause offscreen canvases and defer WebGL loading.
+- Transparent, optimized Blender stills provide a fallback for the three supporting scenes.
+- On mobile, project numbers sit in the model area rather than behind the title.
 
-**Hover / focus**
-- Pause generic bob OR amplify secondary motion
-- One “signature” beat (reveal / spin / door / pulse) 0.6–1.2s
-- Web UI: title + 1-line description + tags rise below (not in Blender)
+The showroom is a symbolic homepage illustration. Its case study keeps the actual installation photograph as the cover and authentic documentation in the body.
 
-**Click**
-- Navigate to case study; 3D must not steal hit targets
+## Authored animation
 
----
+All three supporting GLBs contain Blender-authored `idle` and `hover` clips. The web player crossfades these clips without reparenting the animated scene nodes.
 
-## 01 — Isleo (featuredOrder 0)
+| Scene | Idle | Hover / focus |
+| --- | --- | --- |
+| Showroom | Hand cue gently rises and settles | Hand moves upward and across; content panels lift in sequence |
+| Trail | Needle makes a small directional movement | Two-tone needle completes a turn |
+| Storefront | Bag gently floats | Add-to-cart button pulses; shopping bag lifts and settles |
 
-**Metaphor:** Paradise hex island — product atom, not a phone mockup.
+Isleo retains its existing tree sway and hover effects. Materials are cloned per scene instance so one view cannot affect another.
 
-**Read at thumbnail:** “clay focus world”
+## Rebuild
 
-**Parts**
-1. Hex base — 3 stacked layers (grass / sand band / soil) — like product tiles
-2. Recessed pond (flat water disc)
-3. 2–3 trees (round canopy + optional pine)
-4. 1–2 bush mounds
+From the repository root:
 
-**Palette**
-- Grass `#7BC47F` · sand `#E8D9B8` · soil `#8B6914` / `#A67C52`
-- Water `#8EC8E0` · canopy `#6BBF7A` · trunk `#8B5E3C`
-- Accent mint from Isleo OK in small doses (`#48A88E`)
+```sh
+CLAY_RENDER_SAMPLES=32 CLAY_RENDER_SIZE=768 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/build_selected_work.py
+```
 
-**Idle:** whole island soft bob + tiny water opacity/emissive pulse  
-**Hover:** staged mini-reveal — pond fades in → trees scale up 0→1 (reuse product birth idea, shortened)
+The script preserves the existing Isleo model and unrelated Blender files. It writes three editable animated `.blend` files, GLBs, and transparent PNG previews. `selected_motion.py` contains the reusable animation setup; `clay_kit.py` contains shared materials, geometry, rendering, and export helpers.
 
-**Export:** `public/work/clay/isleo.glb`  
-**Anim clips:** `idle`, `hover` (or single clip with markers)
+After a model change, regenerate the WebP stills from the PNG previews and bump the affected asset URL version in `lib/clay.ts`.
 
----
+## Verification
 
-## 02 — Trail (featuredOrder 1)
+- Load each exported GLB with Three.js; confirm both named clips and finite, bounded animated poses.
+- Keep each supporting GLB below 350 KB.
+- Check all four homepage links and the portfolio listing order.
+- Inspect desktop and mobile framing, hover/focus transitions, and browser errors.
+- Build and run the repository's type, portfolio, security, and release checks.
 
-**Metaphor:** Desk compass on a short clay pedestal — job-hunt direction / copilot.
-
-**Parts**
-1. Round pedestal (2-layer clay puck)
-2. Compass body (low cylinder + bezel)
-3. Needle (2-tone arrow)
-4. Tiny N marker block
-
-**Palette**
-- Body `#F4F0E8` · bezel `#2D3E4A` · needle rose `#C45C4A` / north `#48A88E`
-- Pedestal `#D4CBB8`
-
-**Idle:** needle micro-twitch ±6° every few seconds + soft bob  
-**Hover:** needle spins ~360° then settles north; bezel catches highlight
-
-**Export:** `public/work/clay/trail.glb`
-
----
-
-## 03 — Listing Image Pipeline (featuredOrder 2)
-
-**Metaphor:** Mini conveyor with 3 picture frames rolling past — system, not a single Amazon screenshot.
-
-**Parts**
-1. Belt slab + two roller cylinders
-2. Side rails
-3. Three simple frames (plane + rim) with flat color “slots” (no photo textures)
-4. Optional small hopper / stamp block at start
-
-**Palette**
-- Machine `#6B7C8A` · belt `#3D4A54` · frames `#F5F3EE` rims `#2D3E4A`
-- Slot accents (6-slot hint): soft purple `#A78BFA`, mint, amber as flat fills
-
-**Idle:** frames translate along belt in a loop (shader offset or bone/empty parents)  
-**Hover:** belt speeds up 1.5×; stamp taps once
-
-**Export:** `public/work/clay/listing-pipeline.glb`
-
----
-
-## 04 — Tesla Charging (featuredOrder 3)
-
-**Metaphor:** Mini charging pedestal + cable stub + soft charge glow — systems UX, not a car render.
-
-**Parts**
-1. Thick base pad
-2. Charger body (rounded box / truncated wedge)
-3. Screen inset (flat dark rect)
-4. Cable curve (beveled curve or few cylinders) ending in handle
-5. Glow disc on pad (emissive low)
-
-**Palette**
-- Body `#E8EAED` · dark `#1A1D21` · Tesla-adjacent red accent sparingly `#E31937` or portfolio purple `#A78BFA` for brand cohesion
-- Glow `#5AD2B4` soft
-
-**Idle:** glow pulse (emissive strength) + soft bob  
-**Hover:** glow brightens + cable slight flex; screen “bars” scale up (3 flat bars as mesh)
-
-**Export:** `public/work/clay/tesla-charging.glb`
-
----
-
-## Build order
-
-1. Isleo hex (style lock — matches existing cover language)
-2. Trail compass
-3. Listing conveyor
-4. Tesla charger
-5. Web stage component (after GLBs exist)
-
-## Acceptance for Step B (this phase)
-
-- [ ] Spec agreed (this file)
-- [ ] Concept stills for all four (orthographic / isometric clay)
-- [ ] Isleo prototype mesh in Blender matching poly budget
-- [ ] User sign-off on silhouettes before finishing Trail / Pipeline / Tesla
+These changes are for local review before publication.

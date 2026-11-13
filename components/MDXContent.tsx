@@ -1,5 +1,7 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { Figure } from './mdx/Figure'
+import { VideoFigure } from './mdx/VideoFigure'
+import { ExhibitionFlow, ExhibitionGestures } from './mdx/ExhibitionFlow'
 import { TwoColumn, Column } from './mdx/TwoColumn'
 import { Callout } from './mdx/Callout'
 import { Decision } from './mdx/Decision'
@@ -30,6 +32,9 @@ function makeComponents(headings: TocHeading[]) {
   const bySlug = new Map(headings.map((h) => [h.slug, h]))
   return {
     Figure,
+    VideoFigure,
+    ExhibitionFlow,
+    ExhibitionGestures,
     TwoColumn,
     Column,
     Callout,

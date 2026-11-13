@@ -7,7 +7,7 @@ import { LiquidShipIt } from '@/components/LiquidShipIt'
 import { siteConfig } from '@/lib/config'
 
 const homeDescription =
-  'Jinyao Ouyang is a Design Engineer working across interaction design, React, React Native, and TypeScript — from an iOS focus app to AI tools and a production Shopify storefront.'
+  'Jinyao Ouyang is a Design Engineer working across physical and digital experiences — from interactive showrooms to an iOS focus app, AI tools, and a production storefront.'
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -161,8 +161,8 @@ export default function HomePage() {
           </p>
           <LiquidShipIt />
           <p className="mt-6 max-w-[540px] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
-            I design interactions and build working products with React,
-            React Native, and TypeScript — from AI tools to production storefronts.
+            I design experiences across physical spaces and digital products,
+            and build with React, React Native, and TypeScript.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
             <Link href="#selected-work" className="font-medium underline underline-offset-4 hover:text-primary">

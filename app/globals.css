@@ -2101,8 +2101,10 @@ body {
 
     .clay-row-index,
     .clay-row:nth-child(even) .clay-row-index {
+        top: 16px;
         left: -0.04em;
         right: auto;
+        transform: none;
         font-size: clamp(64px, 20vw, 110px);
     }
 

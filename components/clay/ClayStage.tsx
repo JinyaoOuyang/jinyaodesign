@@ -46,6 +46,7 @@ function useInViewOnce<T extends HTMLElement>(rootMargin = '240px') {
 /** Deep, cream-readable accent pulled from each model's palette. */
 const ROW_ACCENT: Record<string, string> = {
   isleo: '#5f7a4e',
+  'tian-he-yi-pin': '#526f7d',
   trail: '#c26a3c',
   'e-commerce-content-system': '#8c6949',
   'listing-image-pipeline': '#a9772b',
@@ -83,7 +84,7 @@ export function ClayStage({ works }: ClayStageProps) {
           const meta = [work.status, work.timeline].filter(Boolean).join(' · ')
           const staticCover = (
             <Image
-              src={work.coverImage}
+              src={clay?.still || work.coverImage}
               alt=""
               fill
               className="clay-row-fallback object-contain"

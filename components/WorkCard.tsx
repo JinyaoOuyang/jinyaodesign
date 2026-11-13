@@ -33,7 +33,7 @@ export function WorkCard({ work }: WorkCardProps) {
         <div className="cover relative aspect-[16/10] overflow-hidden bg-muted">
           <Image
             src={work.coverImage}
-            alt={work.title}
+            alt={work.coverAlt || work.title}
             fill
             className="object-cover"
             sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) calc((100vw - 80px) / 2), 472px"

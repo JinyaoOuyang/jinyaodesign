@@ -24,7 +24,7 @@ export default function WorkPage() {
           Selected <em className="italic text-primary">work</em>
         </h1>
         <p className="mt-5 max-w-[640px] text-[18px] leading-[1.55] text-muted-foreground">
-          Working applications, a production storefront, and reusable AI workflows.
+          Interactive installations, working applications, and a production storefront.
           Each case explains my role, the decisions behind the experience, and what
           was built or explored.
         </p>
@@ -33,7 +33,7 @@ export default function WorkPage() {
       {primary.length > 0 && (
         <section>
           <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Selected Design Engineering Work
+            Selected Experience Design &amp; Engineering Work
           </h2>
           <Reveal stagger className="mt-8 grid gap-8 md:grid-cols-2">
             {primary.map((item) => (
@@ -46,11 +46,12 @@ export default function WorkPage() {
       {earlier.length > 0 && (
         <section className="mt-20 border-t border-border pt-16 md:mt-24">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Earlier Prototypes &amp; Design Concepts
+            Earlier Experience &amp; Design Work
           </h2>
           <p className="mt-3 max-w-[560px] text-[15px] leading-[1.6] text-muted-foreground">
-            Explorations in mobile interaction, adaptive interfaces, and product
-            strategy. Each project is labeled by its scope and delivery status.
+            Delivered exhibition experiences alongside explorations in mobile
+            interaction, adaptive interfaces, and product strategy. Each project
+            is labeled by its scope and delivery status.
           </p>
           <Reveal stagger className="mt-8 grid gap-8 md:grid-cols-2">
             {earlier.map((item) => (

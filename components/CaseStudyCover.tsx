@@ -41,7 +41,7 @@ export function CaseStudyCover({ slug, coverImage, title }: CaseStudyCoverProps)
     />
   )
 
-  if (clay && webglOk) {
+  if (clay && clay.useAsCover !== false && webglOk) {
     return (
       <ClayErrorBoundary key={clay.glb} fallback={staticCover}>
         <ClayHero slug={clay.slug} />

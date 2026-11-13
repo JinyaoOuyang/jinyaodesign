@@ -25,16 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     alternates: { canonical: `/work/${work.slug}` },
-    title: work.title,
+    title: work.seoTitle || work.title,
     description: work.description,
-    twitter: { card: 'summary_large_image', title: work.title, description: work.description, images: [work.coverImage || '/opengraph-image'] },
+    twitter: { card: 'summary_large_image', title: work.seoTitle || work.title, description: work.description, images: [work.coverImage || '/opengraph-image'] },
     openGraph: {
-      title: work.title,
+      title: work.seoTitle || work.title,
       description: work.description,
       type: 'article',
       url: `${siteConfig.url}/work/${work.slug}`,
-      images: [{ url: work.coverImage || '/opengraph-image', alt: work.title }],
-      publishedTime: work.date,
+      images: [{ url: work.coverImage || '/opengraph-image', alt: work.coverAlt || work.title }],
+      publishedTime: work.dateLabel ? undefined : work.date,
     },
   }
 }
@@ -73,9 +73,16 @@ export default async function WorkDetailPage({ params }: Props) {
             ))}
           </div>
           <h1 className="cs-title">{work.title}</h1>
+          {work.subtitle && <p className="mt-4 font-display text-2xl leading-tight md:text-3xl">{work.subtitle}</p>}
           <p className="cs-desc">{work.description}</p>
         </div>
         <div className="cs-side">
+          {work.company && (
+            <div className="row">
+              <span className="k">Company</span>
+              <span className="v">{work.company}</span>
+            </div>
+          )}
           {work.status && (
             <div className="row">
               <span className="k">Status</span>
@@ -92,7 +99,7 @@ export default async function WorkDetailPage({ params }: Props) {
           </div>
           <div className="row">
             <span className="k">Date</span>
-            <span className="v">{formattedDate}</span>
+            <span className="v">{work.dateLabel || formattedDate}</span>
           </div>
           <div className="row">
             <span className="k">Tools</span>
@@ -106,7 +113,7 @@ export default async function WorkDetailPage({ params }: Props) {
         <CaseStudyCover
           slug={work.slug}
           coverImage={work.coverImage}
-          title={work.title}
+          title={work.coverAlt || work.title}
         />
       </div>
 

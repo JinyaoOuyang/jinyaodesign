@@ -1,8 +1,8 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Center, useGLTF } from '@react-three/drei'
+import { Center, useAnimations, useGLTF } from '@react-three/drei'
 import {
   Color,
   Group,
@@ -113,7 +113,7 @@ function poseOf(obj: Object3D): Pose {
   }
 }
 
-function buildRig(root: Group, slug: ClaySlug): Rig {
+function buildRig(root: Group, slug: ClaySlug, authoredMotion = false): Rig {
   root.updateMatrixWorld(true)
 
   const named: Object3D[] = []
@@ -163,6 +163,9 @@ function buildRig(root: Group, slug: ClaySlug): Rig {
       rig.glow.push(std)
     })
   })
+
+  // Baked Blender clips own their node transforms; keep that hierarchy intact.
+  if (authoredMotion) return rig
 
   if (slug === 'e-commerce-content-system') {
     const body = find('Bag_Body')
@@ -389,16 +392,41 @@ export function ClayModel({
   reduceMotion,
   phase = 0,
 }: ClayModelProps) {
-  const { scene } = useGLTF(url)
+  const { scene, animations } = useGLTF(url)
   const { clone, rig } = useMemo(() => {
     const next = scene.clone(true) as Group
+    next.traverse((obj) => {
+      const mesh = obj as Mesh
+      if (!mesh.isMesh) return
+      mesh.material = Array.isArray(mesh.material)
+        ? mesh.material.map((material) => material.clone())
+        : mesh.material.clone()
+    })
     applyPastelClayLook(next)
-    return { clone: next, rig: buildRig(next, slug) }
-  }, [scene, slug])
+    return { clone: next, rig: buildRig(next, slug, animations.length > 0) }
+  }, [scene, slug, animations])
+  const { actions } = useAnimations(animations, clone)
+  const activeClip = useRef<string | null>(null)
+
+  useEffect(() => {
+    const name = hovered && !reduceMotion ? 'hover' : 'idle'
+    const action = actions[name]
+    if (!action) return
+    const previous = activeClip.current ? actions[activeClip.current] : null
+    if (previous && previous !== action) previous.fadeOut(0.25)
+    action.reset().fadeIn(0.25).play()
+    action.paused = reduceMotion
+    if (reduceMotion) {
+      action.setEffectiveWeight(1)
+      action.time = 0
+      action.getMixer().update(0)
+    }
+    activeClip.current = name
+  }, [actions, hovered, reduceMotion])
 
   const root = useRef<Group>(null)
   const hoverAmt = useRef(0)
-  const spin = useRef(phase)
+  const spin = useRef(0)
   const needleSpin = useRef(0)
   const rollAngle = useRef(0)
 
@@ -417,9 +445,9 @@ export function ClayModel({
       return
     }
 
-    // Idle: slow free spin. Hover slows it so the signature move reads.
-    const idleSpeed = lerp(0.28, 0.05, h)
-    spin.current += dt * idleSpeed
+    // Keep every project's front readable; a small shared yaw replaces full
+    // rotations that would hide the showroom and storefront screens.
+    spin.current = damp(spin.current, Math.sin(t * 0.35) * 0.10 * (1 - h), 3, dt)
     g.rotation.y = spin.current
     g.position.y = Math.sin(t * 0.7) * lerp(0.018, 0.008, h)
 
