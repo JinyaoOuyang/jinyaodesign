@@ -2078,7 +2078,7 @@ body {
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.02em;
-    color: var(--row-accent, var(--primary));
+    color: color-mix(in srgb, var(--row-accent, var(--accent-text)) 72%, var(--foreground));
 }
 
 /* Even rows are right-aligned — mirror the detail block too. */
