@@ -1,44 +1,19 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { classifyLink } from '@/lib/analytics'
-
-const measurementId = 'G-9WWV08C6KQ'
-const productionHosts = ['www.jinyaodesign.com', 'jinyaodesign.com']
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
-
-function track(name: string, params: Record<string, string | undefined>) {
-  if (!productionHosts.includes(window.location.hostname)) {
-    console.debug('[analytics]', name, params)
-    return
-  }
-  window.gtag?.('event', name, params)
-}
+import { initializeAnalytics, track } from '@/public/portfolio-analytics.mjs'
 
 export function Analytics() {
   const pathname = usePathname()
+  const previousPathname = useRef<string>(undefined)
 
   useEffect(() => {
-    const production = productionHosts.includes(window.location.hostname)
-    if (production && !window.gtag) {
-      window.dataLayer = window.dataLayer || []
-      window.gtag = function () { window.dataLayer!.push(arguments) }
-      window.gtag('js', new Date())
-      // Keep GA's automatic page views; sending our own would count visits twice.
-      window.gtag('config', measurementId)
-      const script = document.createElement('script')
-      script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
-      document.head.appendChild(script)
-    }
+    initializeAnalytics()
+
     const click = (event: MouseEvent) => {
+      if (event.type === 'auxclick' && event.button !== 1) return
       const target = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!(target instanceof HTMLAnchorElement)) return
       if (target.pathname === window.location.pathname && target.hash) return
@@ -49,12 +24,19 @@ export function Analytics() {
       track(result.name, { ...result.params, page_path: window.location.pathname, location })
     }
     document.addEventListener('click', click, true)
-    return () => document.removeEventListener('click', click, true)
+    document.addEventListener('auxclick', click, true)
+    return () => {
+      document.removeEventListener('click', click, true)
+      document.removeEventListener('auxclick', click, true)
+    }
   }, [])
 
   useEffect(() => {
-    const match = pathname.match(/^\/work\/([^/]+)\/?$/)
-    if (match) track('case_study_view', { project_slug: match[1], page_path: pathname })
+    if (pathname === previousPathname.current) return
+    previousPathname.current = pathname
+
+    const projectSlug = document.querySelector<HTMLElement>('[data-case-study]')?.dataset.caseStudy
+    if (projectSlug) track('case_study_view', { project_slug: projectSlug, page_path: pathname })
   }, [pathname])
 
   return null

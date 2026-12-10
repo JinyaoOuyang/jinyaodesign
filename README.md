@@ -223,19 +223,35 @@ MIT
 
 ## Traffic measurement and release checks
 
-GA4 uses the existing property `G-9WWV08C6KQ`. The loader only runs on
-`jinyaodesign.com` and `www.jinyaodesign.com`; previews log `[analytics]` in
-the browser console without sending test visits to GA. Automatic page views
-remain enabled. Custom events are `project_open`, `case_study_view`,
-`resume_click`, `contact_click`, `demo_click`, and `source_click`.
+GA4 uses web stream `G-08BJLMTP27` on `jinyaodesign.com` and
+`www.jinyaodesign.com`. The public measurement ID is set in
+`public/portfolio-analytics.mjs`. Netlify builds with `npm run build` on Node 22
+and publishes `.next`. Analytics needs no environment variables. Previews log
+custom events with `[analytics]` in the browser console.
+
+The Google tag sends the initial `page_view`. GA4 Enhanced Measurement sends
+page views for client-side navigation. In **Admin → Data streams → your web
+stream → Enhanced measurement → Page views → Show advanced settings**, keep
+**Page changes based on browser history events** enabled. It was enabled
+during the network test. The app emits custom events through the same tag.
+
+Custom events are `project_open`, `case_study_view`, `resume_click`,
+`contact_click`, `demo_click`, and `source_click`.
 Custom parameters contain path, project slug, placement, contact method, or
 public destination hostname; they omit link query strings and email addresses.
 
-After deploying, verify these events in GA Realtime. Register `project_slug`
-and `location` as event-scoped custom dimensions if project/placement reports
-are needed. Mark `contact_click` as a key event; a click indicates intent,
-not a completed inquiry. Confirm enhanced measurement's history-change page
-views in the property before relying on route-level traffic reports.
+Merge the changes into the Netlify production branch and wait for the deploy
+to show as published. On the live site, open the home page, navigate to a case
+study, and click Resume. Open **Reports → Realtime → Event count by event name**
+in GA4 and look for `page_view`, `case_study_view`, and `resume_click`. For a
+network check, filter DevTools Network for `g/collect` and confirm an HTTP
+`204` and `tid=G-08BJLMTP27`. A request can batch several events. Use Tag
+Assistant or GA4 DebugView to check one `page_view` per navigation. GA4 can
+also report an enhanced-measurement `file_download` for a PDF click.
+
+Register `project_slug` and `location` as event-scoped custom dimensions if
+project or link placement reports are needed. Mark `contact_click` as a key
+event to measure inquiry intent.
 
 Use tagged links on external channels only; keep internal links untagged:
 

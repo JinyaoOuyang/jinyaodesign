@@ -55,7 +55,7 @@ export default async function WorkDetailPage({ params }: Props) {
   const headings = extractHeadings(work.content)
 
   return (
-    <article className="mx-auto max-w-5xl px-6 pt-10 pb-16">
+    <article data-case-study={work.slug} className="mx-auto max-w-5xl px-6 pt-10 pb-16">
       {/* Back link */}
       <Link
         href="/work"
