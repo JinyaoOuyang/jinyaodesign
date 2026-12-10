@@ -19,35 +19,36 @@ type CaseStudyCoverProps = {
 
 export function CaseStudyCover({ slug, coverImage, title }: CaseStudyCoverProps) {
   const clay = getClayAsset(slug)
-  const [webglOk, setWebglOk] = useState(true)
+  const hasModel = clay !== null && clay.useAsCover !== false
+  const [webglOk, setWebglOk] = useState(false)
 
   useEffect(() => {
+    if (!hasModel) return
     try {
       const c = document.createElement('canvas')
-      setWebglOk(!!(c.getContext('webgl') || c.getContext('experimental-webgl')))
+      const gl = c.getContext('webgl2')
+      setWebglOk(gl !== null)
+      gl?.getExtension('WEBGL_lose_context')?.loseContext()
     } catch {
       setWebglOk(false)
     }
-  }, [])
+  }, [hasModel])
 
-  const staticCover = (
-    <Image
-      src={coverImage}
-      alt={title}
-      fill
-      className="object-cover"
-      priority
-      sizes="(max-width: 768px) 100vw, 1024px"
-    />
+  return (
+    <>
+      {hasModel && webglOk && (
+        <ClayErrorBoundary key={clay.glb} fallback={null}>
+          <ClayHero slug={clay.slug} />
+        </ClayErrorBoundary>
+      )}
+      <Image
+        src={coverImage}
+        alt={title}
+        fill
+        className="cs-cover-poster object-cover"
+        preload
+        sizes="(max-width: 1024px) calc(100vw - 48px), 976px"
+      />
+    </>
   )
-
-  if (clay && clay.useAsCover !== false && webglOk) {
-    return (
-      <ClayErrorBoundary key={clay.glb} fallback={staticCover}>
-        <ClayHero slug={clay.slug} />
-      </ClayErrorBoundary>
-    )
-  }
-
-  return staticCover
 }

@@ -2,12 +2,16 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { siteConfig } from '@/lib/config'
 import { AboutWordCloud } from '@/components/AboutWordCloud'
+import { pageOpenGraph } from '@/lib/site-metadata'
+
+const description =
+  'Jinyao Ouyang is a Design Engineer working across product design, React, React Native, and TypeScript. MS in Technology Innovation, University of Washington.'
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: 'About',
-  description:
-    'Jinyao Ouyang is a Design Engineer working across product design, React, React Native, and TypeScript. MS in Technology Innovation, University of Washington.',
+  description,
+  openGraph: pageOpenGraph('/about', 'About', description),
 }
 
 export default function AboutPage() {

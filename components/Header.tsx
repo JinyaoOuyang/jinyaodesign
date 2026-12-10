@@ -68,14 +68,14 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="transition-colors"
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={`transition-colors ${active || item.name === 'Work' ? 'text-foreground' : 'text-muted-foreground'} ${item.name === 'Work' ? 'underline underline-offset-4' : ''}`}
                 style={{
                   fontFamily: 'var(--font-inter), sans-serif',
                   fontSize: '11px',
                   fontWeight: 500,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
-                  color: active ? '#1a1535' : '#9993a8',
                 }}
               >
                 {item.name}
@@ -88,14 +88,13 @@ export function Header() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors"
+              className={`transition-colors ${item.name === 'Resume' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'}`}
               style={{
                 fontFamily: 'var(--font-inter), sans-serif',
                 fontSize: '11px',
                 fontWeight: 500,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: '#9993a8',
               }}
             >
               {item.name}
@@ -145,12 +144,13 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-2 text-sm tracking-wide ${
-                  pathname === item.href || pathname.startsWith(item.href + '/')
+                  item.name === 'Work' || pathname === item.href || pathname.startsWith(item.href + '/')
                     ? 'text-foreground'
                     : 'text-muted-foreground'
-                }`}
+                } ${item.name === 'Work' ? 'underline underline-offset-4' : ''}`}
               >
                 {item.name.toUpperCase()}
               </Link>
@@ -162,7 +162,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm tracking-wide text-muted-foreground"
+                className={`block py-2 text-sm tracking-wide ${item.name === 'Resume' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'}`}
               >
                 {item.name.toUpperCase()}
               </a>

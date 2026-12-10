@@ -21,15 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getBlogBySlug(slug)
   if (!post) return {}
+  const { sourceUrl, content } = articleSource(post.content)
+  const lead = content.match(/^_([^_\n]+)_\s*(?:\n|$)/)?.[1]
+  const description = post.description?.trim() || lead || post.title
 
   return {
-    alternates: { canonical: articleSource(post.content).sourceUrl ?? `/blog/${post.slug}` },
+    alternates: { canonical: sourceUrl ?? `/blog/${post.slug}` },
     title: post.title,
-    description: post.description,
-    twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [post.coverImage || '/opengraph-image'] },
+    description,
+    twitter: { card: 'summary_large_image', title: post.title, description, images: [post.coverImage || '/opengraph-image'] },
     openGraph: {
       title: post.title,
-      description: post.description,
+      description,
       type: 'article',
       url: `${siteConfig.url}/blog/${post.slug}`,
       images: [{ url: post.coverImage || '/opengraph-image', alt: post.title }],

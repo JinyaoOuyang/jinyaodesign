@@ -2,12 +2,16 @@ import { Metadata } from 'next'
 import { getWorkByTier } from '@/lib/content'
 import { WorkCard } from '@/components/WorkCard'
 import { Reveal } from '@/components/Reveal'
+import { pageOpenGraph } from '@/lib/site-metadata'
+
+const description =
+  'Design engineering case studies by Jinyao Ouyang: working applications, a production Shopify storefront, AI workflows, and earlier design concepts.'
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work" },
   title: 'Work',
-  description:
-    'Design engineering case studies by Jinyao Ouyang: working applications, a production Shopify storefront, AI workflows, and earlier design concepts.',
+  description,
+  openGraph: pageOpenGraph('/work', 'Work', description),
 }
 
 export default function WorkPage() {

@@ -1,4 +1,6 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import { getImageProps } from 'next/image'
+import type { ComponentProps } from 'react'
 import { Figure } from './mdx/Figure'
 import { VideoFigure } from './mdx/VideoFigure'
 import { ExhibitionFlow, ExhibitionGestures } from './mdx/ExhibitionFlow'
@@ -28,9 +30,28 @@ function childrenToString(children: React.ReactNode): string {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
+function ArticleImage({ src, alt = '', ...attributes }: ComponentProps<'img'>) {
+  if (typeof src !== 'string' || !src.startsWith('https://cdn-images-1.medium.com/')) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img {...attributes} src={src} alt={alt} />
+  }
+
+  // Imported Markdown has no dimensions. Use Next's responsive URLs and let
+  // the native image keep its intrinsic aspect ratio in the article flow.
+  const { props } = getImageProps({
+    src,
+    alt,
+    fill: true,
+    sizes: '(max-width: 768px) calc(100vw - 48px), 720px',
+  })
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img {...attributes} src={props.src} srcSet={props.srcSet} sizes={props.sizes} alt={alt} />
+}
+
 function makeComponents(headings: TocHeading[]) {
   const bySlug = new Map(headings.map((h) => [h.slug, h]))
   return {
+    img: ArticleImage,
     Figure,
     VideoFigure,
     ExhibitionFlow,
