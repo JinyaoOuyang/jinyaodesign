@@ -4,11 +4,15 @@ Run using the bundled Python runtime with reportlab, pypdf, and pypdfium2.
 The reference and existing public resume are never modified by this script.
 """
 from pathlib import Path
+from contextlib import contextmanager
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import (
+    ArrayObject, BooleanObject, DictionaryObject, NameObject, NumberObject, TextStringObject,
+)
 import pypdfium2 as pdfium
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,13 +36,87 @@ styles = {
     'small': ParagraphStyle('small', fontName='Helvetica', fontSize=8.6, leading=11.2, textColor=HexColor(INK)),
 }
 y = 742
+reading_order = []
+marked_content = []
+role_bullets = None
 
 
-def text(value, style='body', indent=0, gap=3):
+@contextmanager
+def marked(tag, siblings):
+    mcid = len(marked_content)
+    element = {'tag': tag, 'mcid': mcid, 'links': []}
+    siblings.append(element)
+    marked_content.append(element)
+    first_link = pdf._annotationCount
+    pdf.addLiteral(f'/{tag} <</MCID {mcid}>> BDC')
+    try:
+        yield
+    finally:
+        pdf.addLiteral('EMC')
+        element['links'] = range(first_link, pdf._annotationCount)
+
+
+def add_structure(file):
+    writer = PdfWriter(clone_from=file)
+    root = writer.root_object
+    page = writer.pages[0]
+    page_ref = page.indirect_reference
+    annotations = page['/Annots']
+    parents = ArrayObject([None] * len(marked_content))
+    number_tree = ArrayObject([NumberObject(0), parents])
+
+    def dictionary(**entries):
+        return DictionaryObject({NameObject('/' + name): value for name, value in entries.items()})
+
+    structure = dictionary(Type=NameObject('/StructTreeRoot'))
+    structure_ref = writer._add_object(structure)
+
+    def element_ref(tag, parent):
+        element = dictionary(Type=NameObject('/StructElem'), S=NameObject('/' + tag), P=parent, Pg=page_ref)
+        return element, writer._add_object(element)
+
+    def add_element(item, parent):
+        element, ref = element_ref(item['tag'], parent)
+        if 'mcid' in item:
+            mcid = item['mcid']
+            parents[mcid] = ref
+            children = ArrayObject([NumberObject(mcid)])
+            for index in item['links']:
+                annotation_ref = annotations[index]
+                annotation = annotation_ref.get_object()
+                key = NumberObject(index + 1)
+                uri = annotation['/A']['/URI']
+                annotation[NameObject('/StructParent')] = key
+                annotation[NameObject('/Contents')] = TextStringObject(uri.removeprefix('mailto:'))
+                link, link_ref = element_ref('Link', ref)
+                link[NameObject('/K')] = dictionary(Type=NameObject('/OBJR'), Obj=annotation_ref, Pg=page_ref)
+                number_tree.extend([key, link_ref])
+                children.append(link_ref)
+            element[NameObject('/K')] = children[0] if len(children) == 1 else children
+        else:
+            element[NameObject('/K')] = ArrayObject(add_element(child, ref) for child in item['children'])
+        return ref
+
+    document = {'tag': 'Document', 'children': reading_order}
+    structure[NameObject('/K')] = add_element(document, structure_ref)
+    structure[NameObject('/ParentTree')] = writer._add_object(dictionary(Nums=number_tree))
+    structure[NameObject('/ParentTreeNextKey')] = NumberObject(len(annotations) + 1)
+    page[NameObject('/StructParents')] = NumberObject(0)
+    page[NameObject('/Tabs')] = NameObject('/S')
+    root[NameObject('/StructTreeRoot')] = structure_ref
+    root[NameObject('/MarkInfo')] = dictionary(Marked=BooleanObject(True))
+    root[NameObject('/Lang')] = TextStringObject('en-US')
+    root[NameObject('/ViewerPreferences')] = dictionary(DisplayDocTitle=BooleanObject(True))
+    page.compress_content_streams()
+    writer.write(file)
+
+
+def text(value, style='body', indent=0, gap=3, tag='P', siblings=reading_order):
     global y
     p = Paragraph(value, styles[style])
     _, height = p.wrap(WIDTH - indent, 740)
-    p.drawOn(pdf, LEFT + indent, y - height)
+    with marked(tag, siblings):
+        p.drawOn(pdf, LEFT + indent, y - height)
     y -= height + gap
 
 
@@ -47,29 +125,38 @@ def section(value):
     y -= 6
     pdf.setFont('Helvetica-Bold', 10)
     pdf.setFillColor(HexColor(PURPLE))
-    pdf.drawString(LEFT, y - 10, value.upper())
+    with marked('H2', reading_order):
+        pdf.drawString(LEFT, y - 10, value.upper())
     y -= 19
 
 
 def bullet(value):
     pdf.setFont('Helvetica', 9)
     pdf.setFillColor(HexColor(INK))
-    pdf.drawString(LEFT + 2, y - 8.5, '\u2022')
-    text(value, indent=11, gap=3)
+    item = []
+    role_bullets.append({'tag': 'LI', 'children': item})
+    with marked('Lbl', item):
+        pdf.drawString(LEFT + 2, y - 8.5, '\u2022')
+    text(value, indent=11, gap=3, tag='LBody', siblings=item)
 
 
 def role(value, location_dates):
-    text(value, 'role', gap=2)
+    global role_bullets
+    text(value, 'role', gap=2, tag='H3')
     text(location_dates, 'meta', gap=4)
+    role_bullets = []
+    reading_order.append({'tag': 'L', 'children': role_bullets})
 
 
 pdf.setFont('Helvetica-Bold', 18)
 pdf.setFillColor(HexColor(INK))
-pdf.drawString(LEFT, y, 'JINYAO OUYANG')
+with marked('H1', reading_order):
+    pdf.drawString(LEFT, y, 'JINYAO OUYANG')
 y -= 16
 pdf.setFont('Helvetica', 9.3)
 pdf.setFillColor(HexColor(PURPLE))
-pdf.drawString(LEFT, y, 'Product Designer | Design Engineering | Interactive Experiences')
+with marked('P', reading_order):
+    pdf.drawString(LEFT, y, 'Product Designer | Design Engineering | Interactive Experiences')
 y -= 8
 text('Grand Rapids, MI | Open to US Remote &amp; Relocation', 'small', gap=2)
 text('<link href="mailto:katherineoyjy@gmail.com" color="#111111">katherineoyjy@gmail.com</link>'
@@ -133,6 +220,7 @@ text('<b>Collaboration:</b> Client presentations, stakeholder feedback, engineer
 
 assert y >= 36, f'Content too close to the page edge: {y:.1f}'
 pdf.save()
+add_structure(OUT)
 reader = PdfReader(str(OUT))
 assert len(reader.pages) == 1
 assert len(reader.pages[0].get('/Annots', [])) >= 5

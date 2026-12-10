@@ -5,6 +5,7 @@ import { FeaturedWorkSection } from '@/components/FeaturedWorkSection'
 import { WritingList } from '@/components/WritingList'
 import { LiquidShipIt } from '@/components/LiquidShipIt'
 import { siteConfig } from '@/lib/config'
+import { siteOpenGraph } from '@/lib/site-metadata'
 
 const homeDescription =
   'Jinyao Ouyang is a Design Engineer working across physical and digital experiences — from interactive showrooms to an iOS focus app, AI tools, and a production storefront.'
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   description: homeDescription,
   openGraph: {
+    ...siteOpenGraph,
     description: homeDescription,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'I design it. I build it. I ship it.' }],
   },

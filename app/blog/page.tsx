@@ -3,11 +3,16 @@ import { siteConfig } from '@/lib/config'
 import { getBlogPosts } from '@/lib/content'
 import { BlogCard } from '@/components/BlogCard'
 import { Reveal } from '@/components/Reveal'
+import { pageOpenGraph } from '@/lib/site-metadata'
+
+const description =
+  'Notes by Jinyao Ouyang on product design, implementation, and AI-assisted workflows, connected to the projects behind them.'
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   title: 'Blog',
-  description: 'Notes by Jinyao Ouyang on product design, implementation, and AI-assisted workflows, connected to the projects behind them.',
+  description,
+  openGraph: pageOpenGraph('/blog', 'Blog', description),
 }
 
 export default function BlogPage() {
