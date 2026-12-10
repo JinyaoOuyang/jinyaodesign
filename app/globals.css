@@ -5,9 +5,10 @@
     --background: #f5f3ee;
     --foreground: #1a1033;
     --muted: #f0ecf9;
-    --muted-foreground: #7c6f9b;
+    --muted-foreground: #69577e;
     --border: #e0d8ef;
     --accent: #6D4CFF;
+    --accent-text: #5d3edf;
     /* Purple / Gold tokens */
     --primary: #6D4CFF;
     --primary-light: #A78BFA;
@@ -32,6 +33,7 @@
     --muted-foreground: #a99cc4;
     --border: #2e2545;
     --accent: #A78BFA;
+    --accent-text: #A78BFA;
     --primary: #A78BFA;
     --primary-light: #c4b5fd;
     --primary-deep: #1a1033;
@@ -56,6 +58,24 @@ body {
 ::selection {
     background-color: var(--primary);
     color: #ffffff;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    transform: translateY(calc(-100% - 16px));
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--primary-deep);
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
 }
 
 .prose img {
@@ -1124,7 +1144,7 @@ body {
     padding: 5px 10px;
     border-radius: 100px;
     background: rgba(109, 76, 255, 0.08);
-    color: var(--primary);
+    color: var(--accent-text);
     border: 1px solid rgba(109, 76, 255, 0.18);
 }
 
@@ -1189,6 +1209,33 @@ body {
     background: var(--muted);
     position: relative;
     box-shadow: 0 30px 80px rgba(45, 27, 105, 0.18);
+}
+
+.cs-cover-poster,
+.cs-cover-wrap > .clay-hero {
+    transition: opacity 280ms var(--ease-swift);
+}
+
+.cs-cover-wrap > .clay-hero {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cs-cover-wrap > .clay-hero[data-model-ready='true'] {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cs-cover-wrap > .clay-hero[data-model-ready='true'] ~ .cs-cover-poster {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-cover-poster,
+    .cs-cover-wrap > .clay-hero {
+        transition: none;
+    }
 }
 
 /* Live 3D case-study hero — visitor can drag to inspect the model */
@@ -1274,7 +1321,7 @@ body {
 }
 
 .cs-toc-item.active {
-    color: var(--primary);
+    color: var(--accent-text);
     border-left-color: var(--primary);
     padding-left: 18px;
 }
@@ -2620,7 +2667,7 @@ body {
     margin-top: 14px;
     font-size: 12px;
     letter-spacing: 0.03em;
-    color: color-mix(in srgb, var(--muted-foreground) 75%, var(--background));
+    color: var(--muted-foreground);
 }
 
 /* No card — the story sits on the page, flush with the headline above it. */

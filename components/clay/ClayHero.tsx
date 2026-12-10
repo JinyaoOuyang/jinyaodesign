@@ -61,6 +61,22 @@ function InvalidateOnce() {
   return null
 }
 
+function ModelReady({ onReady }: { onReady: () => void }) {
+  const frame = useRef<number | null>(null)
+
+  useFrame(() => {
+    // useFrame runs before Three renders. Reveal the model on the next frame.
+    if (frame.current === null) frame.current = requestAnimationFrame(onReady)
+  })
+
+  useEffect(() => () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current)
+    frame.current = null
+  }, [])
+
+  return null
+}
+
 type ClayHeroProps = {
   slug: ClaySlug
 }
@@ -73,6 +89,7 @@ export function ClayHero({ slug }: ClayHeroProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   // Default on so the hero always paints, even if the observer never fires.
   const [inView, setInView] = useState(true)
+  const [ready, setReady] = useState(false)
   const drag = useRef<DragState>({
     active: false,
     lastX: 0,
@@ -143,6 +160,7 @@ export function ClayHero({ slug }: ClayHeroProps) {
     <div
       ref={hostRef}
       className="clay-hero"
+      data-model-ready={ready}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -189,6 +207,7 @@ export function ClayHero({ slug }: ClayHeroProps) {
             resolution={256}
             color="#4A4038"
           />
+          <ModelReady onReady={() => setReady(true)} />
         </Suspense>
       </Canvas>
       <span className="clay-hero-hint" aria-hidden="true">

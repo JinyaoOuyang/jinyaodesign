@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import Parser from 'rss-parser'
-import TurndownService from 'turndown'
+import { importMediumContent, isTrackingPixel } from './medium-content.cjs'
 
 // Configure your Medium feed URL here or pass via env MEDIUM_FEED_URL
 const MEDIUM_FEED_URL = process.env.MEDIUM_FEED_URL || 'https://ginouyang.medium.com/feed'
@@ -19,18 +19,12 @@ async function main() {
   console.log(`Fetching Medium feed: ${MEDIUM_FEED_URL}`)
   const feed = await parser.parseURL(MEDIUM_FEED_URL)
 
-  const turndown = new TurndownService({ headingStyle: 'atx' })
-
   for (const item of feed.items) {
     const title: string = item.title || 'untitled'
     const isoDate: string = (item as any).isoDate || new Date().toISOString()
     const link: string = item.link || ''
     const contentHtml: string = (item as any).contentEncoded || (item as any)['content:encoded'] || (item as any).content || ''
-    const mdBody = turndown.turndown(contentHtml)
-
-    // Extract cover image from the first <img> in the Medium content
-    const imgMatch = contentHtml.match(/<img[^>]+src=["']([^"']+)["']/)
-    const coverImage = imgMatch ? imgMatch[1] : ''
+    const { mdBody, coverImage } = importMediumContent(contentHtml)
 
     // Create a slug from title
     const slug = title
@@ -60,9 +54,8 @@ async function main() {
     }
 
     // Use existing coverImage if present, otherwise use extracted one
-    const finalCoverImage = existingFm['coverImage']
-      ? existingFm['coverImage'].replace(/^"|"$/g, '')
-      : coverImage
+    const existingCover = existingFm['coverImage']?.replace(/^"|"$/g, '')
+    const finalCoverImage = existingCover && !isTrackingPixel(existingCover) ? existingCover : coverImage
 
     const fm = [
       '---',

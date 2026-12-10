@@ -79,6 +79,7 @@ export default function RootLayout({
       className={`${inter.variable} ${display.variable} ${mono.variable} ${playfair.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Analytics />
         {/* Person schema — plain script so it ships in the server-rendered HTML */}
         <script
@@ -88,7 +89,7 @@ export default function RootLayout({
         <StarCursor />
         <div className="relative flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
         </div>
       </body>
