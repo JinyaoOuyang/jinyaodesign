@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
       <aside aria-label="About the author" className="mt-10 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
         Written by{' '}
         <Link href="/about" className="font-medium text-foreground underline underline-offset-4">Jinyao Ouyang</Link>,
-        a Design Engineer working across product design and implementation.{' '}
+        a {siteConfig.role}.{' '}
         <Link href="/work" className="text-foreground underline underline-offset-4">Explore the projects</Link>{' '}
         or <a href={`mailto:${siteConfig.email}`} className="text-foreground underline underline-offset-4">get in touch</a>.
       </aside>

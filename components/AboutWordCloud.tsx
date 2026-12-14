@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
+import { siteConfig } from '@/lib/config'
 import { PORTRAIT_H, PORTRAIT_W, PORTRAIT_WORDS } from '@/lib/aboutPortrait'
 
 type KeyStory = {
@@ -108,7 +109,7 @@ export function AboutWordCloud() {
           into things that work.
         </h1>
         <p className="about-cloud-standfirst">
-          I&apos;m Jinyao, a Design Engineer working across product design, React, and React Native.
+          I&apos;m Jinyao, a {siteConfig.role} building with React and React Native.
         </p>
 
         <div className="about-cloud-panel">

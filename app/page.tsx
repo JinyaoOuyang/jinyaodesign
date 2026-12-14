@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/config'
 import { siteOpenGraph } from '@/lib/site-metadata'
 
 const homeDescription =
-  'Jinyao Ouyang is a Design Engineer working across physical and digital experiences — from interactive showrooms to an iOS focus app, AI tools, and a production storefront.'
+  `Jinyao Ouyang is a ${siteConfig.role} working across physical and digital experiences — from interactive showrooms to an iOS focus app, AI tools, and a production storefront.`
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -145,9 +145,9 @@ export default function HomePage() {
 
         <div className="flex-1" />
         <div className="relative mx-auto w-full max-w-5xl px-6 pb-12 pt-28 md:pb-16">
-          <h1 className="sr-only">Jinyao Ouyang — Design Engineer</h1>
+          <h1 className="sr-only">Jinyao Ouyang — {siteConfig.role}</h1>
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            Jinyao Ouyang / Design Engineer
+            Jinyao Ouyang / <span className="inline-block text-balance">{siteConfig.role}</span>
           </p>
           <p
             className="hero-line"
@@ -162,21 +162,17 @@ export default function HomePage() {
             I build it.
           </p>
           <LiquidShipIt />
-          <p className="mt-6 max-w-[540px] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
-            I design experiences across physical spaces and digital products,
-            and build with React, React Native, and TypeScript.
+          <p className="mt-6 max-w-[540px] text-pretty text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
+            {siteConfig.description}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+          <div className="mt-6 flex text-sm">
             <Link href="#selected-work" className="font-medium underline underline-offset-4 hover:text-primary">
               View selected work <span aria-hidden="true">↓</span>
             </Link>
-            <a href={siteConfig.resumePath} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 hover:text-primary">
-              Resume <span aria-hidden="true">↗</span>
-            </a>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">
-            Open to Design Engineer roles.{' '}
-            <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4 hover:text-primary">
+          <p className="mt-5 text-balance text-sm text-muted-foreground">
+            {siteConfig.availability}{' '}
+            <a href={`mailto:${siteConfig.email}`} className="whitespace-nowrap underline underline-offset-4 hover:text-primary">
               Get in touch
             </a>
           </p>

@@ -5,6 +5,31 @@ import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { siteConfig } from '@/lib/config'
 
+function ExternalLinks({ onClick }: { onClick?: () => void }) {
+  return (
+    <>
+      <a
+        href={siteConfig.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className="block py-2 text-sm uppercase tracking-wide text-muted-foreground transition-colors md:py-0 md:text-[11px] md:font-medium md:tracking-[0.14em]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={siteConfig.resumePath}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-medium uppercase tracking-wide text-white transition-colors hover:bg-primary-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:-my-1.5 md:py-2 md:text-[11px] md:tracking-[0.14em]"
+      >
+        Resume <span aria-hidden="true" className="text-sm leading-none">↗</span>
+      </a>
+    </>
+  )
+}
+
 export function Header() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -82,24 +107,7 @@ export function Header() {
               </Link>
             )
           })}
-          {siteConfig.externalLinks.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`transition-colors ${item.name === 'Resume' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'}`}
-              style={{
-                fontFamily: 'var(--font-inter), sans-serif',
-                fontSize: '11px',
-                fontWeight: 500,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-              }}
-            >
-              {item.name}
-            </a>
-          ))}
+          <ExternalLinks />
         </div>
 
         {/* Mobile Menu Button */}
@@ -155,18 +163,7 @@ export function Header() {
                 {item.name.toUpperCase()}
               </Link>
             ))}
-            {siteConfig.externalLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-2 text-sm tracking-wide ${item.name === 'Resume' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'}`}
-              >
-                {item.name.toUpperCase()}
-              </a>
-            ))}
+            <ExternalLinks onClick={() => setMobileMenuOpen(false)} />
           </div>
         </div>
       )}
