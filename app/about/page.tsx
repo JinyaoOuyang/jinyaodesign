@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: 'About',
   description:
-    'Jinyao Ouyang is a Design Engineer working across product design, React, React Native, and TypeScript. MS in Technology Innovation, University of Washington.',
+    `Jinyao Ouyang is a ${siteConfig.role} building products with React, React Native, and TypeScript. MS in Technology Innovation, University of Washington.`,
 }
 
 export default function AboutPage() {
@@ -153,8 +153,7 @@ export default function AboutPage() {
               Connect
             </h3>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              Open to Design Engineer roles, especially on teams building consumer
-              products and AI tools. I&apos;m happy to walk through the design and code
+              {siteConfig.availability} I&apos;m happy to walk through the design and code
               behind a project.
             </p>
             <div className="mt-6 flex flex-col gap-3">

@@ -49,7 +49,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: siteConfig.name,
-  jobTitle: 'Design Engineer',
+  jobTitle: siteConfig.role,
   description: siteConfig.description,
   url: siteConfig.url,
   alumniOf: {

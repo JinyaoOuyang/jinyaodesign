@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { siteConfig } from '@/lib/config'
 
 export const runtime = 'nodejs'
 export const alt = 'Jinyao Ouyang — I design it. I build it. I ship it.'
@@ -94,7 +95,7 @@ export default async function Image() {
 
         <div style={{ position: 'absolute', top: 58, left: 72, display: 'flex', flexDirection: 'column', color: INK }}>
           <div style={{ fontSize: 28 }}>Jinyao Ouyang</div>
-          <div style={{ fontSize: 20, marginTop: 10, color: '#6d6084' }}>Design Engineer · jinyaodesign.com</div>
+          <div style={{ fontSize: 20, marginTop: 10, color: '#6d6084' }}>{`${siteConfig.role} · jinyaodesign.com`}</div>
         </div>
         {/* Hero copy */}
         <div
