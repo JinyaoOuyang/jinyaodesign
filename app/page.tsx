@@ -163,13 +163,10 @@ export default function HomePage() {
           <p className="mt-6 max-w-[540px] text-pretty text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
             {siteConfig.description}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+          <div className="mt-6 flex text-sm">
             <Link href="#selected-work" className="font-medium underline underline-offset-4 hover:text-primary">
               View selected work <span aria-hidden="true">↓</span>
             </Link>
-            <a href={siteConfig.resumePath} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 hover:text-primary">
-              Resume <span aria-hidden="true">↗</span>
-            </a>
           </div>
           <p className="mt-5 text-balance text-sm text-muted-foreground">
             {siteConfig.availability}{' '}

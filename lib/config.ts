@@ -21,10 +21,6 @@ export const siteConfig = {
     { name: 'Blog', href: '/blog' },
     { name: 'About', href: '/about' },
   ],
-  externalLinks: [
-    { name: 'Resume', href: '/Jinyao_Ouyang_Resume.pdf', external: true },
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ginouyang/', external: true },
-  ],
 }
 
 //test
