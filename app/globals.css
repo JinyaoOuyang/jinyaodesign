@@ -2178,7 +2178,7 @@ body {
 .hero-line {
     font-family: var(--font-playfair), Georgia, serif;
     font-weight: 700;
-    font-size: clamp(72px, 11vw, 128px);
+    font-size: clamp(min(72px, 18.5vw), 11vw, 128px);
     line-height: 1.02;
     letter-spacing: -0.02em;
     margin: 0;
