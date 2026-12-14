@@ -80,7 +80,7 @@ Next.js controls the storefront experience. Shopify remains responsible for cata
 
 **Trade-off:** custom layouts and interactions come with responsibility for frontend integration, loading behavior, and upkeep. I limited the rebuild to the surfaces that needed that control.
 
-<Figure src="/work/flexi-casa-arch.png" alt="Architecture diagram connecting the Next.js frontend to Shopify products, inventory, cart, and checkout" caption="Architecture: a custom presentation layer connected to Shopify's commerce backend." />
+<Figure src="/work/flexi-casa-arch.png" width="1920" height="1080" alt="Architecture diagram connecting the Next.js frontend to Shopify products, inventory, cart, and checkout" caption="Architecture: a custom presentation layer connected to Shopify's commerce backend." />
 
 ### 2. Organize product pages around the purchase decision
 
@@ -88,7 +88,7 @@ I separated product identity, visual evidence, price and availability, the prima
 
 **Trade-off:** a shared structure limits one-off layouts, but makes updates easier to maintain across products.
 
-<Figure src="/work/flexi-casa-pdp.png" alt="Annotated product-page wireframe showing product information, images, purchase action, and policy information" caption="Design artifact: the product-page hierarchy, annotated by the job each module performs." />
+<Figure src="/work/flexi-casa-pdp.png" width="1920" height="1080" alt="Annotated product-page wireframe showing product information, images, purchase action, and policy information" caption="Design artifact: the product-page hierarchy, annotated by the job each module performs." />
 
 ### 3. Validate the commerce path before visual polish
 
@@ -110,7 +110,7 @@ Typography, spacing, and content hierarchy were refined across those components 
 
 The landing page and storefront shipped to production within the three-week build. The delivery evidence is the [live website](https://flexi-casa.com/), its connected shopping journey, and the deployment record. This case study does not attribute a conversion or revenue increase to the redesign.
 
-<Figure src="/work/flexi-casa-deploy.png" alt="Netlify project overview showing the FLEXI-CASA storefront deployment" caption="Deployment record: the Next.js storefront published through Netlify." />
+<Figure src="/work/flexi-casa-deploy.png" width="1888" height="708" alt="Netlify project overview showing the FLEXI-CASA storefront deployment" caption="Deployment record: the Next.js storefront published through Netlify." />
 
 The architectural lesson was to put custom effort where it changes the experience, while retaining established commerce infrastructure. Next, I would use funnel data and observed shopping sessions to identify which product-page or cart changes deserve further investment.
 

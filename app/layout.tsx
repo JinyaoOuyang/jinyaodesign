@@ -6,10 +6,17 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { StarCursor } from '@/components/StarCursor'
 import { siteConfig } from '@/lib/config'
+import { siteOpenGraph } from '@/lib/site-metadata'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const display = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-display' })
-const mono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-mono' })
+const mono = JetBrains_Mono({
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  variable: '--font-mono',
+  adjustFontFallback: false,
+  fallback: ['Portfolio Mono Fallback', 'ui-monospace', 'monospace'],
+})
 const playfair = Playfair_Display({ weight: ['700'], style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-playfair' })
 
 
@@ -20,15 +27,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: siteConfig.title }],
-  },
+  openGraph: siteOpenGraph,
   twitter: {
     card: 'summary_large_image',
     images: ['/opengraph-image'],
@@ -79,6 +78,7 @@ export default function RootLayout({
       className={`${inter.variable} ${display.variable} ${mono.variable} ${playfair.variable}`}
     >
       <body className="min-h-screen bg-background font-sans antialiased">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Analytics />
         {/* Person schema — plain script so it ships in the server-rendered HTML */}
         <script
@@ -88,7 +88,7 @@ export default function RootLayout({
         <StarCursor />
         <div className="relative flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
         </div>
       </body>

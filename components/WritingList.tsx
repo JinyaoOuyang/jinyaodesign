@@ -16,7 +16,7 @@ export function WritingList({ posts }: WritingListProps) {
           month: 'short',
         })
         return (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="writing-row">
+          <Link key={post.slug} href={`/blog/${post.slug}`} prefetch={false} className="writing-row">
             <span className="date">{date}</span>
             <span className="title">{post.title}</span>
             <span className="go">Read →</span>

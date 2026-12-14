@@ -13,7 +13,7 @@ function ExternalLinks({ onClick }: { onClick?: () => void }) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
-        className="block py-2 text-sm uppercase tracking-wide text-muted-foreground transition-colors md:py-0 md:text-[11px] md:font-medium md:tracking-[0.14em] md:text-[#9993a8]"
+        className="block py-2 text-sm uppercase tracking-wide text-muted-foreground transition-colors md:py-0 md:text-[11px] md:font-medium md:tracking-[0.14em]"
       >
         LinkedIn
       </a>
@@ -93,14 +93,14 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="transition-colors"
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={`transition-colors ${active || item.name === 'Work' ? 'text-foreground' : 'text-muted-foreground'} ${item.name === 'Work' ? 'underline underline-offset-4' : ''}`}
                 style={{
                   fontFamily: 'var(--font-inter), sans-serif',
                   fontSize: '11px',
                   fontWeight: 500,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
-                  color: active ? '#1a1535' : '#9993a8',
                 }}
               >
                 {item.name}
@@ -152,12 +152,13 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-2 text-sm tracking-wide ${
-                  pathname === item.href || pathname.startsWith(item.href + '/')
+                  item.name === 'Work' || pathname === item.href || pathname.startsWith(item.href + '/')
                     ? 'text-foreground'
                     : 'text-muted-foreground'
-                }`}
+                } ${item.name === 'Work' ? 'underline underline-offset-4' : ''}`}
               >
                 {item.name.toUpperCase()}
               </Link>

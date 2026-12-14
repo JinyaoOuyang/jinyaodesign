@@ -15,7 +15,7 @@ export function BlogCard({ post }: BlogCardProps) {
   })
 
   return (
-    <Link href={`/blog/${post.slug}`} className="group block">
+    <Link href={`/blog/${post.slug}`} prefetch={false} className="group block">
       <article className="card-surface rounded-lg overflow-hidden hover:-translate-y-[3px] flex flex-col md:flex-row md:h-52">
         {/* Cover image */}
         {post.coverImage && (
