@@ -1,0 +1,178 @@
+---
+title: 'Designing for Two Audiences: Humans and AI Agents'
+description: ''
+date: '2026-12-15'
+tags: []
+coverImage: 'https://cdn-images-1.medium.com/max/1024/0*HsHRroclkhx0GLqL'
+readingTime: ''
+---
+
+> Originally published on Medium: https://medium.com/design-bootcamp/designing-for-two-audiences-humans-and-ai-agents-6e48b92f185c?source=rss-6c5be1f9757d------2
+
+_Some thoughts on trust, developer workflows, and what I’ve learned from building products with AI._
+
+![](https://cdn-images-1.medium.com/max/1024/0*HsHRroclkhx0GLqL)
+
+Human and AI
+
+I come from a design background, but these days, I find myself spending almost as much time in development environments as I do in Figma.
+
+Over the past year, I’ve been building Isleo, an iOS focus app that transforms daily focus sessions into a growing island world.
+
+What started as a product design idea gradually became a much bigger undertaking. I found myself working across Figma, Blender, React Native, databases, authentication, testing, and eventually TestFlight releases.
+
+AI made it possible for me to take on much of this work independently.
+
+But the more time I spent building with AI, the less interested I became in the question of whether AI could write code.
+
+Instead, I started wondering what it actually means to work with an agent, day after day, as part of building a real product.
+
+### Passing Tests Doesn’t Mean I Trust the Product Yet
+
+Recently, I released another internal TestFlight build of Isleo.
+
+The development process involved fixing issues around date transitions, session persistence, and application state. The automated tests passed, and the build was successfully distributed.
+
+![](https://cdn-images-1.medium.com/max/1024/0*X4BNfQKXQ65WNb3r)
+
+Isleo
+
+From an engineering perspective, these were all encouraging signals.
+
+Then I installed the app on my iPhone and started using it myself.
+
+I noticed that the login state wasn’t behaving as I expected. The onboarding experience didn’t sufficiently explain how to interact with the map. An animation was missing when a user ended a focus session early.
+
+Individually, these might appear to be relatively small issues. But together, they affected how I experienced the product.
+
+It reminded me of an earlier issue with Isleo’s landing page. The waitlist interface could display a successful submission message even though the email address hadn’t actually been stored in the database.
+
+The interface looked finished. The underlying system wasn’t behaving correctly.
+
+Experiences like these have changed how I think about trust in AI-assisted development.
+
+It’s not enough for an agent to produce something that looks correct, or even to report that a task is complete.
+
+I need ways to understand what has actually been verified, what remains uncertain, and where my own judgment is still needed.
+
+For me, trust doesn’t mean giving up control. It means having enough visibility to know when I can delegate and when I should intervene.
+
+### I Don’t Always Want to Sit in Front of My Computer
+
+Another experience that influenced my thinking was experimenting with a voice-driven coding workflow.
+
+I’m using a voice-to-agent tool; I could describe a change on my phone, send the request to a coding agent running on my computer, and review the results remotely.
+
+![](https://cdn-images-1.medium.com/max/1024/0*JMbaEFEdCrgp5H5q)
+
+Voice-to-agent
+
+What interested me wasn’t simply the ability to use voice instead of typing.
+
+It was the possibility of separating the way I express an intention from the environment in which that intention is executed.
+
+I didn’t necessarily need to be sitting in front of my computer, navigating a codebase, or interacting with a traditional IDE to move a task forward.
+
+I could describe what I wanted, let the agent work, review the outcome, and continue the conversation.
+
+This experience influenced my own exploration of a Voice-to-Agent Workspace.
+
+It made me question how much of our existing interaction with software is shaped by what computers historically required from us, rather than how we naturally prefer to work.
+
+As a designer, I often think through visual relationships, behavior, and experience. Sometimes I find it easier to describe how something should feel than to specify exactly how it should be implemented.
+
+As someone who is also learning to work more directly as a developer, I recognize the value of precision, explicit constraints, and access to the underlying code.
+
+I don’t want to lose either of these ways of working.
+
+And I don’t think everyone should be expected to interact with an agent in the same way.
+
+Some people will prefer voice. Others will prefer writing, visual references, an IDE, or a combination of these.
+
+Perhaps the opportunity isn’t to invent a single perfect interface for AI agents. It’s to allow the interface to adapt to the person and the context.
+
+### What If Software Now Has Two Audiences?
+
+While building Isleo, I frequently move between different representations of the same product.
+
+In Figma, I’m thinking about visual hierarchy, interaction, color, and experience.
+
+In Blender, I’m thinking about the geometry, materials, and visual identity of the island.
+
+In React Native, those same design intentions need to become components, state, animation logic, and implementation rules.
+
+When an AI agent becomes involved, there’s another question: how should I communicate those intentions so that an agent can understand and consistently act on them?
+
+A design system that makes sense to me visually may not contain enough explicit information for an agent to implement it reliably.
+
+A screenshot can communicate the desired appearance of a button, but it doesn’t necessarily explain how the button should behave across different states, what should be reusable, or which implementation decisions are non-negotiable.
+
+Similarly, a codebase that is technically understandable to an engineer may benefit from a different kind of documentation when agents are expected to work within it.
+
+This has led me to a hypothesis:
+
+**We may increasingly need to design software for two audiences — humans and AI agents.**
+
+For humans, information needs to support understanding, creativity, judgment, and decision-making.
+
+For agents, information needs to support interpretation, execution, consistency, and verification.
+
+I’m interested in what happens when these two requirements are considered together from the beginning, rather than treating agent compatibility as something we add later.
+
+What would an agent-friendly design system look like?
+
+How should documentation change when its readers include both developers and autonomous agents?
+
+And could the way we structure our products help agents make better decisions without reducing human flexibility?
+
+### From Reading Code to Understanding Systems
+
+Coming from a design background, I’ve spent a lot of time thinking about how information should be represented.
+
+Building with AI has made me reconsider not only how information is represented, but also who needs to see which information.
+
+When reviewing an agent’s work, I don’t always need to inspect every line of code. Sometimes I need to understand what changed, how it affects the existing system, which scenarios were tested, and what risks remain.
+
+That doesn’t mean code becomes irrelevant.
+
+There are situations where I absolutely need to inspect the implementation. But there are also situations where a visual representation of application state, a clear comparison of behaviors, or an explanation of dependencies would help me make a better decision.
+
+I wonder whether, as agents take on more implementation work, human attention will gradually shift toward these higher-level representations.
+
+Code and documentation may become increasingly structured for agents to consume, while human-facing interfaces may evolve to better support understanding, direction, verification, and intervention.
+
+This isn’t necessarily about hiding complexity from people.
+
+It’s about helping people engage with complexity at the right level.
+
+### Designing the Relationship
+
+My experience building Isleo has made me appreciate how much of product development happens outside traditional design interfaces.
+
+It has also made me realize that the relationship between a person and an AI agent is itself something that can be designed.
+
+When should an agent ask a question?
+
+When should it act independently?
+
+How should it communicate uncertainty?
+
+How can a person understand the consequences of a decision without having to examine every technical detail?
+
+And how can agents become part of our existing routines without forcing us to develop entirely new habits around them?
+
+I don’t have answers to all of these questions yet.
+
+I’m still learning, building, and experimenting with different ways of working.
+
+But I find myself increasingly drawn to the idea that the next generation of software design may involve more than creating interfaces for people.
+
+It may also involve designing the conditions under which people and agents can work together.
+
+For me, the most interesting question about AI is no longer just what it can do.
+
+It’s how we can build a relationship with it that feels natural, understandable, and worthy of our trust.
+
+* * *
+
+[Designing for Two Audiences: Humans and AI Agents](https://medium.com/design-bootcamp/designing-for-two-audiences-humans-and-ai-agents-6e48b92f185c) was originally published in [Bootcamp](https://medium.com/design-bootcamp) on Medium, where people are continuing the conversation by highlighting and responding to this story.
