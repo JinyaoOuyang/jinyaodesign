@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: '/favicon.png',
+    icon: '/favicon.svg',
     apple: '/favicon.png',
   },
 }
